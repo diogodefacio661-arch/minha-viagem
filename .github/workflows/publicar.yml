@@ -1,0 +1,81 @@
+# Publica o app no GitHub Pages e busca os preços 4 vezes por dia.
+#
+# Segurança: só roda com alteração feita pelo dono em "main", pelo relógio ou pelo botão; pedido de
+# alteração de outra pessoa não aciona nada. Cada etapa só tem a permissão que usa, e as ações do
+# GitHub estão presas a uma versão exata.
+name: Publicar app e atualizar preços
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "20 0,10,15,20 * * *"     # 07:20, 12:20, 17:20 e 21:20 de Brasília
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    if: github.event_name != 'push'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write         # só para guardar os preços do dia
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1            # v7.0.1
+      - name: Buscar os preços
+        shell: powershell
+        run: |
+          tzutil /s "E. South America Standard Time"
+          powershell -NoProfile -ExecutionPolicy Bypass -File coletor\coletar.ps1
+          if ($LASTEXITCODE -ne 0) { Write-Host "Seguem os preços anteriores."; git checkout -- precos.json coletor/dados }
+          exit 0
+      - name: Guardar os preços
+        shell: bash
+        run: |
+          git add precos.json coletor/dados
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Preços do dia"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+  montar:
+    needs: buscar
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1            # v7.0.1
+        with:
+          ref: main
+      - name: Separar só o que vai para a página
+        run: |
+          mkdir _site
+          cp -r index.html estilo.css carregar.js painel.js sw.js manifest.webmanifest precos.json icones _site/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9   # v5.0.0
+        with:
+          path: _site
+
+  publicar:
+    needs: montar
+    if: ${{ !cancelled() && needs.montar.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346            # v5.0.1

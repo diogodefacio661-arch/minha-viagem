@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A página só conversa com ela mesma: nenhum dado sai do aparelho. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Minha Viagem</title>
+<meta name="description" content="Preços de cruzeiros, câmbio e promoções em um lugar só. Os dados da viagem ficam no aparelho.">
+<meta name="theme-color" content="#1b64be">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Viagem">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="sem-viagem">
+<header class="topo"><div class="in"><h1>🌊 Minha Viagem</h1><div class="sub" id="sub"></div></div>
+<svg class="barco" viewBox="0 0 150 60" aria-hidden="true"><path fill="#ffffff" d="M6 38h138l-10 17H22z"/><path fill="#ffffff" opacity=".85" d="M26 24h84l6 12H20z"/><path fill="#ffffff" opacity=".7" d="M38 13h54l5 9H33z"/><path fill="#f47230" d="M84 3h10l3 9H83z"/><g fill="#1b64be"><circle cx="38" cy="31" r="2"/><circle cx="50" cy="31" r="2"/><circle cx="62" cy="31" r="2"/><circle cx="74" cy="31" r="2"/><circle cx="86" cy="31" r="2"/><circle cx="98" cy="31" r="2"/><circle cx="46" cy="18" r="1.7"/><circle cx="58" cy="18" r="1.7"/><circle cx="70" cy="18" r="1.7"/><circle cx="82" cy="18" r="1.7"/></g></svg>
+<svg class="onda" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path style="fill:var(--plano)" d="M0 20c100-18 200-18 300 0s200 18 300 0 200-18 300 0 200 18 300 0v14H0z"/></svg></header>
+<nav class="abas"><div class="in">
+  <button data-aba="resumo">🏠 Resumo</button>
+  <button data-aba="simulador">🧮 Simulador</button>
+  <button data-aba="precos">📅 Preços</button>
+  <button data-aba="pagamentos">💰 Pagamentos</button>
+  <button data-aba="preparar">✅ Preparar</button>
+  <button data-aba="roteiro">🧭 Roteiro</button>
+  <button data-aba="promocoes">🔔 Promoções</button>
+  <button data-aba="planilha">📊 Planilha</button>
+  <button data-aba="fontes">⚙️ Ajustes</button>
+</div></nav>
+<main>
+  <section class="aba" id="aba-resumo"></section>
+  <section class="aba" id="aba-precos"></section>
+  <section class="aba" id="aba-simulador"></section>
+  <section class="aba" id="aba-pagamentos"></section>
+  <section class="aba" id="aba-preparar"></section>
+  <section class="aba" id="aba-roteiro"></section>
+  <section class="aba" id="aba-promocoes"></section>
+  <section class="aba" id="aba-planilha"></section>
+  <section class="aba" id="aba-fontes"></section>
+</main>
+<section id="entrada" hidden>
+  <div class="card">
+    <h2>🌊 Abrir a viagem</h2>
+    <p>Este app não guarda nada na internet: os valores ficam só neste aparelho. Para começar, abra o arquivo que o painel do PC gera.</p>
+    <ol>
+      <li>No PC, abra o <b>Monitor da Viagem</b> e vá em <b>⚙️ Ajustes → Exportar</b>. A sua página da viagem no claude.ai também exporta, direto no celular.</li>
+      <li>Mande o arquivo <b>minha-viagem</b> para o celular (Google Drive, e-mail ou cabo).</li>
+      <li>Toque no botão e escolha o arquivo.</li>
+    </ol>
+    <p><label class="btn" style="cursor:pointer">📂 Abrir o arquivo<input type="file" id="arqEntrada" accept=".json,application/json" class="so-leitor"></label></p>
+    <p class="erroE" id="erroEntrada" role="alert"></p>
+  </div>
+</section>
+<noscript><p>Este aplicativo precisa de JavaScript ligado.</p></noscript>
+<script src="carregar.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

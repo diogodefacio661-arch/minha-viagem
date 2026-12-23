@@ -1,0 +1,369 @@
+{
+ "intervalo_minutos": 360,
+ "cambio": {
+  "minima_dias": 30
+ },
+ "aereo": {
+  "historico_buscas": [
+   "barcelona",
+   "madri",
+   "espanha"
+  ],
+  "faixa_mercado": ""
+ },
+ "promocoes": {
+  "dias_no_painel": 20,
+  "google_noticias_a_cada_horas": 3,
+  "fontes_rss": [
+   {
+    "nome": "Melhores Destinos",
+    "url": "https://www.melhoresdestinos.com.br/feed/"
+   },
+   {
+    "nome": "Melhores Destinos (busca: cruzeiro)",
+    "url": "https://www.melhoresdestinos.com.br/?s=cruzeiro&feed=rss2"
+   },
+   {
+    "nome": "Melhores Destinos (busca: europa)",
+    "url": "https://www.melhoresdestinos.com.br/?s=europa&feed=rss2"
+   },
+   {
+    "nome": "Melhores Destinos (busca: barcelona)",
+    "url": "https://www.melhoresdestinos.com.br/?s=barcelona&feed=rss2"
+   },
+   {
+    "nome": "Passageiro de Primeira",
+    "url": "https://passageirodeprimeira.com/feed/"
+   },
+   {
+    "nome": "Pontos pra Voar",
+    "url": "https://pontospravoar.com/feed/"
+   },
+   {
+    "nome": "Portal World Cruises",
+    "url": "https://portalworldcruises.com/feed/"
+   }
+  ],
+  "buscas_google_noticias": [
+   "passagens Barcelona promoção when:7d",
+   "passagens Europa promoção when:7d",
+   "\"Costa Cruzeiros\" promoção when:14d",
+   "\"Costa Toscana\" when:30d",
+   "\"MSC Seashore\" when:30d",
+   "cruzeiro Mediterrâneo promoção when:14d",
+   "cruzeiro \"hóspedes grátis\" when:30d",
+   "MSC Cruzeiros (promoção OR desconto) when:14d",
+   "hotel Barcelona promoção when:30d",
+   "seguro viagem Europa desconto when:30d",
+   "IOF câmbio viagem when:7d",
+   "ETIAS brasileiros when:30d",
+   "passaporte Polícia Federal when:14d"
+  ],
+  "palavras_promo": [
+   "promoção",
+   "promoções",
+   "promo",
+   "desconto",
+   "descontos",
+   "ofertas",
+   "off",
+   "grátis",
+   "black friday",
+   "cyber monday",
+   "cupom",
+   "sale",
+   "liquidação",
+   "bônus",
+   "imperdível",
+   "baixou",
+   "barato",
+   "barata",
+   "bom preço",
+   "oportunidade",
+   "tarifa promocional"
+  ],
+  "categorias": [
+   {
+    "nome": "Cruzeiros",
+    "icone": "🚢",
+    "notificar": "destaque",
+    "so_promo": true,
+    "palavras": [
+     "cruzeiro",
+     "cruzeiros",
+     "navio de cruzeiro",
+     "costa toscana",
+     "costa cruzeiros",
+     "costa cruceros",
+     "costa cruises",
+     "msc cruzeiros",
+     "msc cruises",
+     "msc",
+     "msc seashore",
+     "royal caribbean",
+     "celestyal",
+     "norwegian cruise",
+     "ncl",
+     "celebrity cruises",
+     "princess cruises",
+     "explora journeys",
+     "virgin voyages",
+     "hóspede grátis",
+     "hóspedes grátis"
+    ],
+    "destaque": [
+     "costa",
+     "toscana",
+     "seashore",
+     "mediterrâneo",
+     "europa",
+     "barcelona",
+     "itália",
+     "espanha",
+     "frança",
+     "hóspede grátis",
+     "hóspedes grátis"
+    ]
+   },
+   {
+    "nome": "Passagens Europa",
+    "icone": "✈️",
+    "notificar": "destaque",
+    "so_promo": true,
+    "palavras": [
+     "europa",
+     "barcelona",
+     "espanha",
+     "madri",
+     "madrid",
+     "lisboa",
+     "portugal",
+     "roma",
+     "itália",
+     "milão",
+     "veneza",
+     "florença",
+     "nápoles",
+     "paris",
+     "frança",
+     "londres",
+     "inglaterra",
+     "reino unido",
+     "amsterdã",
+     "amsterdam",
+     "holanda",
+     "frankfurt",
+     "munique",
+     "alemanha",
+     "zurique",
+     "suíça",
+     "viena",
+     "áustria",
+     "praga",
+     "budapeste",
+     "bruxelas",
+     "bélgica",
+     "dublin",
+     "irlanda",
+     "edimburgo",
+     "escócia",
+     "atenas",
+     "grécia",
+     "croácia",
+     "dubrovnik",
+     "malta",
+     "maiorca",
+     "mallorca",
+     "sicília",
+     "palermo",
+     "marselha",
+     "gênova",
+     "sevilha",
+     "valência",
+     "málaga",
+     "ibiza",
+     "mediterrâneo",
+     "copenhague",
+     "estocolmo",
+     "oslo",
+     "noruega",
+     "islândia"
+    ],
+    "destaque": [
+     "barcelona",
+     "espanha",
+     "madri",
+     "madrid"
+    ]
+   },
+   {
+    "nome": "Hospedagem e seguro",
+    "icone": "🏨",
+    "notificar": "destaque",
+    "so_promo": true,
+    "palavras": [
+     "hotel",
+     "hotéis",
+     "hospedagem",
+     "booking",
+     "airbnb",
+     "hostel",
+     "seguro viagem",
+     "seguro-viagem"
+    ],
+    "destaque": [
+     "barcelona",
+     "espanha",
+     "europa",
+     "seguro viagem",
+     "seguro-viagem"
+    ]
+   },
+   {
+    "nome": "Câmbio e IOF",
+    "icone": "💶",
+    "notificar": "destaque",
+    "palavras": [
+     "câmbio",
+     "dólar",
+     "euro",
+     "iof",
+     "nomad",
+     "wise",
+     "conta global",
+     "cartão internacional",
+     "conversão",
+     "moeda estrangeira",
+     "cotação"
+    ],
+    "destaque": [
+     "iof",
+     "sem iof",
+     "taxa zero",
+     "isenção",
+     "cashback",
+     "cupom",
+     "sem taxa",
+     "sem taxas"
+    ]
+   },
+   {
+    "nome": "Documentos e avisos",
+    "icone": "🛂",
+    "notificar": "todos",
+    "palavras": [
+     "etias",
+     "ees",
+     "schengen",
+     "passaporte",
+     "passaportes"
+    ]
+   },
+   {
+    "nome": "Milhas e pontos",
+    "icone": "🎯",
+    "notificar": "destaque",
+    "so_promo": true,
+    "palavras": [
+     "milhas",
+     "pontos",
+     "smiles",
+     "latam pass",
+     "tudoazul",
+     "azul fidelidade",
+     "livelo",
+     "esfera",
+     "avios",
+     "iberia plus",
+     "tap miles",
+     "bônus de transferência",
+     "transferência bonificada"
+    ],
+    "destaque": [
+     "europa",
+     "barcelona",
+     "espanha",
+     "madri",
+     "iberia",
+     "avios",
+     "100% de bônus",
+     "bônus de 100%"
+    ]
+   }
+  ],
+  "ignorar": [
+   "cruzeiro esporte clube",
+   "cruzeiro ec",
+   "time do cruzeiro",
+   "raposa",
+   "mineirão",
+   "brasileirão",
+   "libertadores",
+   "escalação"
+  ]
+ },
+ "calendario": {
+  "porto": "Barcelona",
+  "navios": [
+   {
+    "slug": "costa-toscana",
+    "nome": "Costa Toscana",
+    "cia": "Costa",
+    "ano": "2021",
+    "horas": 5
+   },
+   {
+    "slug": "msc-seashore",
+    "nome": "MSC Seashore",
+    "cia": "MSC",
+    "ano": "2021",
+    "horas": 5
+   },
+   {
+    "slug": "msc-seaview",
+    "nome": "MSC Seaview",
+    "cia": "MSC",
+    "ano": "2018",
+    "horas": 5
+   },
+   {
+    "slug": "msc-lirica",
+    "nome": "MSC Lirica",
+    "cia": "MSC",
+    "ano": "2003",
+    "horas": 5
+   },
+   {
+    "slug": "msc-fantasia",
+    "nome": "MSC Fantasia",
+    "cia": "MSC",
+    "ano": "2008",
+    "horas": 5
+   },
+   {
+    "slug": "msc-virtuosa",
+    "nome": "MSC Virtuosa",
+    "cia": "MSC",
+    "ano": "2021",
+    "horas": 5
+   },
+   {
+    "slug": "msc-world-europa",
+    "nome": "MSC World Europa",
+    "cia": "MSC",
+    "ano": "2022",
+    "horas": 5
+   },
+   {
+    "slug": "costa-pacifica",
+    "nome": "Costa Pacifica",
+    "cia": "Costa",
+    "ano": "2009",
+    "horas": 5
+   }
+  ]
+ },
+ "notificacao": {
+  "windows": false
+ }
+}
