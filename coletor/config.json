@@ -310,56 +310,56 @@
     "nome": "Costa Toscana",
     "cia": "Costa",
     "ano": "2021",
-    "horas": 5
+    "horas": 3
    },
    {
     "slug": "msc-seashore",
     "nome": "MSC Seashore",
     "cia": "MSC",
     "ano": "2021",
-    "horas": 5
+    "horas": 3
    },
    {
     "slug": "msc-seaview",
     "nome": "MSC Seaview",
     "cia": "MSC",
     "ano": "2018",
-    "horas": 5
+    "horas": 3
    },
    {
     "slug": "msc-lirica",
     "nome": "MSC Lirica",
     "cia": "MSC",
     "ano": "2003",
-    "horas": 5
+    "horas": 3
    },
    {
     "slug": "msc-fantasia",
     "nome": "MSC Fantasia",
     "cia": "MSC",
     "ano": "2008",
-    "horas": 5
+    "horas": 3
    },
    {
     "slug": "msc-virtuosa",
     "nome": "MSC Virtuosa",
     "cia": "MSC",
     "ano": "2021",
-    "horas": 5
+    "horas": 3
    },
    {
     "slug": "msc-world-europa",
     "nome": "MSC World Europa",
     "cia": "MSC",
     "ano": "2022",
-    "horas": 5
+    "horas": 3
    },
    {
     "slug": "costa-pacifica",
     "nome": "Costa Pacifica",
     "cia": "Costa",
     "ano": "2009",
-    "horas": 5
+    "horas": 3
    }
   ]
  },

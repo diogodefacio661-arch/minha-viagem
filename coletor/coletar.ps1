@@ -252,6 +252,20 @@ function Get-Faixa([string]$M, [int]$Dias, [switch]$SemHoje) {
   $ms = $v | Measure-Object -Minimum -Maximum
   return [pscustomobject]@{ Min = $ms.Minimum; Max = $ms.Maximum }
 }
+function Get-Ptax([string]$M) {
+  # Banco Central: o boletim mais novo (10h, 11h, 12h e 13h dos dias úteis) contra o fechamento do dia anterior
+  $r = Get-Url ('https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda=''' + $M +
+    '''&@dataInicial=''' + $Agora.AddDays(-9).ToString('MM-dd-yyyy', $INV) + '''&@dataFinalCotacao=''' + $Agora.ToString('MM-dd-yyyy', $INV) + '''&$top=60&$orderby=dataHoraCotacao%20desc&$format=json&$select=cotacaoVenda,dataHoraCotacao,tipoBoletim')
+  if (-not $r.Ok) { return $null }
+  try {
+    $b = @((ConvertFrom-Json (Get-TextoUrl $r)).value); if ($b.Count -eq 0) { return $null }
+    $v1 = [double]$b[0].cotacaoVenda; $dia = ([string]$b[0].dataHoraCotacao).Substring(0, 10); $var = 0
+    $f = @($b | Where-Object { ([string]$_.dataHoraCotacao).Substring(0, 10) -lt $dia -and $_.tipoBoletim -like 'Fechamento*' }) | Select-Object -First 1
+    if ($f) { $var = ($v1 / [double]$f.cotacaoVenda - 1) * 100 }
+    if ($v1 -le 0) { return $null }
+    return [pscustomobject]@{ C = $v1; T = $null; Var = $var; Quando = ([string]$b[0].dataHoraCotacao).Substring(0, 19); Fonte = 'Banco Central (PTAX)' }
+  } catch { return $null }
+}
 function Update-Cambio {
   Read-HistCambio
   $dias = @($Hist | ForEach-Object { $_.D.ToString('yyyy-MM-dd') } | Sort-Object -Unique).Count
@@ -268,7 +282,7 @@ function Update-Cambio {
       }
     }
   }
-  $r = Get-Url 'https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,USD-BRLT,EUR-BRLT'
+  $erroApi = ''; $r = Get-Url 'https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,USD-BRLT,EUR-BRLT'
   if ($r.Ok) {
     try {
       $j = ConvertFrom-Json (Get-TextoUrl $r)
@@ -279,11 +293,12 @@ function Update-Cambio {
         $Cot[$m] = [pscustomobject]@{ C = [double]::Parse([string]$c.bid, $INV); T = $tv; Var = [double]::Parse([string]$c.pctChange, $INV); Quando = [string]$c.create_date; Fonte = 'AwesomeAPI' }
       }
       Set-Fonte 'Câmbio agora (AwesomeAPI)' $true '' $Cot.Count
-    } catch { Set-Fonte 'Câmbio agora (AwesomeAPI)' $false $_.Exception.Message 0 }
-  } else { Set-Fonte 'Câmbio agora (AwesomeAPI)' $false $r.Erro 0 }
+    } catch { $erroApi = $_.Exception.Message }
+  } else { $erroApi = $r.Erro }
   foreach ($par in @(@('USD', '1'), @('EUR', '21619'))) {
-    # reserva: Banco Central (PTAX, uma vez por dia útil)
+    # reserva: Banco Central, com o boletim do dia ou, sem ele, o último fechamento
     if ($Cot.ContainsKey($par[0])) { continue }
+    $px = Get-Ptax $par[0]; if ($px) { $Cot[$par[0]] = $px; continue }
     $rb = Get-Url ('https://api.bcb.gov.br/dados/serie/bcdata.sgs.' + $par[1] + '/dados/ultimos/2?formato=json')
     if (-not $rb.Ok) { continue }
     try {
@@ -292,9 +307,18 @@ function Update-Cambio {
       $Cot[$par[0]] = [pscustomobject]@{ C = $v1; T = $null; Var = (($v1 / $v0) - 1) * 100; Quando = [string]$a[-1].data; Fonte = 'Banco Central (PTAX)' }
     } catch { }
   }
+  if ($erroApi) {
+    if ($Cot.Count -ge 2) { Set-Fonte 'Câmbio agora (AwesomeAPI)' $true ('AwesomeAPI sem resposta (' + $erroApi + '); usei o Banco Central') $Cot.Count }
+    else { Set-Fonte 'Câmbio agora (AwesomeAPI)' $false $erroApi 0 }
+  }
   foreach ($m in @($Cot.Keys)) {
     $q = $Cot[$m]
     $Hist.Add([pscustomobject]@{ D = $Agora; M = $m; C = $q.C; T = $q.T })
+    if ($null -eq $q.T) {
+      # sem o turismo de agora: repete a diferença da última leitura que tinha os dois (sem isso, "euro em espécie" sairia barato demais)
+      $u = $Hist | Where-Object { $_.M -eq $m -and $null -ne $_.T } | Sort-Object D | Select-Object -Last 1
+      if ($u) { $q.T = [Math]::Round($q.C * $u.T / $u.C, 4); $q | Add-Member -NotePropertyName TurEst -NotePropertyValue $true -Force }
+    }
     $st = $Estado.cambio[$m]; if (-not ($st -is [hashtable])) { $st = @{}; $Estado.cambio[$m] = $st }
     $v = $q.C
     $tur = ''; if ($null -ne $q.T) { $tur = ' · turismo ' + (Format-Real $q.T 2) }
@@ -318,7 +342,7 @@ function Update-Cambio {
       }
     }
     $st.ultimo = $v
-    $Estado.cot[$m] = @{ C = $q.C; T = $q.T; Var = $q.Var; Quando = $q.Quando; Fonte = $q.Fonte }
+    $Estado.cot[$m] = @{ C = $q.C; T = $q.T; TurEst = [bool]$q.TurEst; Var = $q.Var; Quando = $q.Quando; Fonte = $q.Fonte }
   }
   if ($Cot.Count -eq 0) { Write-Log 'Câmbio: nenhuma fonte respondeu.' }
   Save-HistCambio
@@ -327,7 +351,7 @@ function Update-Cambio {
 # ---------------------------------------------------------------- câmbio no ano (Banco Central + turismo), 1x por dia
 function Update-Series {
   $ant = $null; try { $t = Read-Texto $ArqSer; if ($t) { $ant = ConvertFrom-Json $t } } catch { }
-  if ($ant -and [string]$ant.dia -eq $Hoje) { return $ant }
+  if ($ant -and [string]$ant.dia -eq $Hoje -and -not $LerTudo) { return $ant }
   $novo = [ordered]@{ dia = ''; EUR = $null; USD = $null; EUR_tur = $null; USD_tur = $null }
   $ini = $Agora.AddDays(-730).ToString('dd/MM/yyyy', $INV); $fim = $Agora.ToString('dd/MM/yyyy', $INV)
   foreach ($par in @(@('USD', '1'), @('EUR', '21619'))) {
@@ -402,7 +426,7 @@ function Update-Calendario {
     $c = $cal[$slug]; if (-not ($c -is [hashtable])) { $c = @{}; $cal[$slug] = $c }
     if (-not ($c.saidas -is [hashtable])) { $c.saidas = @{} }
     $ult = Get-Data $c.quando
-    if ($ult -and ($Agora - $ult).TotalHours -lt $horas) { continue }
+    if ($ult -and ($Agora - $ult).TotalHours -lt $horas -and -not $LerTudo) { continue }
     $nomeF = 'Calendário de preços: ' + $nv.nome
     $r = Get-Url ('https://clubedoscruzeiros.com.br/navio/' + $slug + '/')
     if (-not $r.Ok) { Set-Fonte $nomeF $false $r.Erro 0; continue }
@@ -454,7 +478,7 @@ function Update-Promocoes {
   # Google Notícias limita muitas buscas seguidas (HTTP 429): busca só a cada N horas
   $horasG = 3; if ($cfg.promocoes.google_noticias_a_cada_horas) { $horasG = [double]$cfg.promocoes.google_noticias_a_cada_horas }
   $ultG = Get-Data $Estado.google_ultimo
-  $fazGoogle = (-not $ultG) -or (($Agora - $ultG).TotalHours -ge ($horasG - 0.1))
+  $fazGoogle = $LerTudo -or (-not $ultG) -or (($Agora - $ultG).TotalHours -ge ($horasG - 0.1))
   if ($fazGoogle) {
     foreach ($q in @($cfg.promocoes.buscas_google_noticias)) {
       $fontes.Add([pscustomobject]@{ Nome = ('Google Notícias: ' + $q); Url = ('https://news.google.com/rss/search?q=' + [Uri]::EscapeDataString([string]$q) + '&hl=pt-BR&gl=BR&ceid=BR:pt-419'); Google = $true })
@@ -592,7 +616,7 @@ function Get-DadosPublicos($Series, $AerHist, $Cal) {
   foreach ($m in 'EUR', 'USD') {
     $q = $Cot[$m]
     $x = [ordered]@{ comercial = $null; turismo = $null; var = 0; quando = ''; fonte = ''; meta = $null; serie = @(); serieTur = @() }
-    if ($q) { $x.comercial = $q.C; $x.turismo = $q.T; $x.var = $q.Var; $x.quando = $q.Quando; $x.fonte = $q.Fonte }
+    if ($q) { $x.comercial = $q.C; $x.turismo = $q.T; if ($q.TurEst) { $x.turismoEst = $true }; $x.var = $q.Var; $x.quando = $q.Quando; $x.fonte = $q.Fonte }
     if ($cfg.cambio.metas_comercial.$m) { $x.meta = [double]$cfg.cambio.metas_comercial.$m }
     if ($Series) { if ($Series.$m) { $x.serie = $Series.$m }; if ($Series.($m + '_tur')) { $x.serieTur = $Series.($m + '_tur') } }
     $d.cambio[$m] = $x
@@ -641,6 +665,8 @@ function Save-Estado {
 function Invoke-Nuvem {
   # no GitHub: busca só o que é público e grava o precos.json do app. Sem planilha, sem avisos, sem nada pessoal.
   Write-Log '--- preços do app do celular ---'
+  # na primeira vez no GitHub lê tudo na hora, sem aproveitar os horários das leituras feitas no PC
+  $noGitHub = $env:GITHUB_ACTIONS -eq 'true'; $script:LerTudo = $noGitHub -and -not $Estado.nuvem; if ($noGitHub) { $Estado.nuvem = $Hoje }
   Update-Cambio
   $series = Update-Series
   $cal = Update-Calendario
@@ -651,8 +677,9 @@ function Invoke-Nuvem {
   $pub = Get-DadosPublicos $series $aer $cal
   foreach ($k in @($pub.Keys)) { $d[$k] = $pub[$k] }
   Save-Texto (Join-Path (Split-Path -Parent $Raiz) 'precos.json') (ConvertTo-Json -InputObject $d -Depth 10 -Compress)
-  $lidas = @($d.fontes | Where-Object { $_.ok }).Count
-  Write-Log ('fim: ' + $lidas + ' de ' + $d.fontes.Count + ' fontes responderam, ' + $d.calendario.Count + ' navios, ' + $d.promos.Count + ' promoções.')
+  $lidas = @($d.fontes | Where-Object { $_.ok -and $_.ultimo_ok -eq $d.gerado }).Count; $ruins = @($d.fontes | Where-Object { -not $_.ok }).Count
+  $nav = @($d.calendario | Where-Object { $_.quando -eq $d.gerado }).Count
+  Write-Log ('fim: ' + $lidas + ' fontes lidas agora, ' + $ruins + ' com erro; ' + $nav + ' de ' + $d.calendario.Count + ' navios lidos agora; ' + $d.promos.Count + ' promoções.')
 }
 
 try { Invoke-Nuvem }

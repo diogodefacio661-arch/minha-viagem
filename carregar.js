@@ -73,6 +73,13 @@
   }
 
   // ---------- primeira vez: pede o arquivo
+  // no Android, o navegador avisa que dá para instalar: vira um botão na tela de entrada
+  let instalar = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    if (!document.body.classList.contains('sem-viagem')) return;
+    e.preventDefault(); instalar = e; const b = document.getElementById('instalar'); b.hidden = false;
+    b.onclick = () => { b.hidden = true; if (instalar) instalar.prompt(); instalar = null; };
+  });
   function pedirArquivo(aviso) {
     document.getElementById('sub').textContent = 'Preços de cruzeiros, câmbio e promoções, com a sua viagem só neste aparelho.';
     document.getElementById('entrada').hidden = false;
@@ -87,6 +94,16 @@
     });
   }
 
+  function avisarNovidade(texto) {
+    if (document.getElementById('versao')) return;
+    const b = document.createElement('button'); b.id = 'versao'; b.type = 'button'; b.textContent = '🔄 ' + texto + ': toque para atualizar';
+    b.addEventListener('click', () => location.reload()); document.body.appendChild(b);
+  }
+  // os últimos preços que chegaram a este aparelho
+  async function precosGuardados() {
+    try { const r = await caches.match(new URL('precos.json', location.href).href); return r ? await r.json() : null; } catch (e) { return null; }
+  }
+
   const pronta = new Promise(r => { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', r, { once: true }); else r(); });
   (async function () {
     const lendo = fetch('precos.json').then(r => r.ok ? r.json() : null).catch(() => null);
@@ -94,7 +111,9 @@
     try { v = await noBanco('readonly', s => s.get('viagem')); } catch (e) { aviso = 'Este navegador não está deixando guardar dados (janela anônima?).'; }
     await pronta;
     if (!v || !v.dados) { pedirArquivo(aviso); return; }
-    const p = await lendo;
+    // com sinal fraco não espera: abre com os últimos preços e avisa se chegarem mais novos
+    let p = await Promise.race([lendo, new Promise(r => setTimeout(r, 1500, 'demorou'))]);
+    if (p === 'demorou') { p = await precosGuardados(); const tinha = p ? p.gerado : ''; lendo.then(n => { if (n && n.gerado > tinha) avisarNovidade('Preços novos'); }); }
     window.DADOS_PC = v.dados;
     window.DADOS = juntarPrecos(JSON.parse(JSON.stringify(v.dados)), p); window.PLANILHA = v.planilha;
     document.body.classList.remove('sem-viagem');
@@ -105,9 +124,7 @@
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => { });
     navigator.serviceWorker.addEventListener('message', e => {
-      if (e.data !== 'versao-nova' || document.getElementById('versao')) return;
-      const b = document.createElement('button'); b.id = 'versao'; b.type = 'button'; b.textContent = '🔄 Versão nova: toque para atualizar';
-      b.addEventListener('click', () => location.reload()); document.body.appendChild(b);
+      if (e.data === 'versao-nova') avisarNovidade('Versão nova');
     });
   }
 })();

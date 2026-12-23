@@ -278,7 +278,7 @@ function renderResumo() {
     s += '<div class="grande">' + R(cx.comercial, 4) + ' <span class="' + (cx.var < 0 ? 'desce' : 'sobe') + '" style="font-size:14px">' + (cx.var < 0 ? '▼' : '▲') + ' ' + num(Math.abs(cx.var), 2) + '% hoje</span></div>';
     s += '<div class="linha">' + (v ? esc(v.exp) : '') + '</div>';
     if (v) s += regua({ min: v.min, max: v.max, lo: v.lo, hi: v.hi, v: cx.comercial, fmt: x => num(x, 2), marcas: cx.meta ? [{ v: cx.meta, rot: 'orçamento ' + num(cx.meta, 2) }] : [] });
-    s += '<div class="linha">Turismo (casa de câmbio): <b>' + (cx.turismo ? R(cx.turismo, 4) : '—') + '</b> · câmbio da planilha: ' + (cx.meta ? R(cx.meta, 2) : '—') + '</div></div>';
+    s += '<div class="linha">Turismo (casa de câmbio): <b>' + (cx.turismo ? R(cx.turismo, 4) : '—') + '</b>' + (cx.turismoEst ? ' (estimado)' : '') + ' · câmbio da planilha: ' + (cx.meta ? R(cx.meta, 2) : '—') + '</div></div>';
   });
   // cruzeiro
   const vc = veredCruzeiro(op);
@@ -323,7 +323,7 @@ function renderPrecos() {
     const cx = D.cambio[m] || {}, v = veredCambio(m), serie = ultimoAno(cx.serie);
     if (cx.comercial && serie.length) serie.push([hojeISO, cx.comercial]);
     s += '<div class="card"><div class="topo-t" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h2>' + (m === 'EUR' ? '💶 Euro' : '💵 Dólar') + ' — último ano</h2>' + pill(v) + '</div>';
-    s += '<div class="linha">Hoje <b>' + (cx.comercial ? R(cx.comercial, 4) : '—') + '</b> (comercial) · turismo ' + (cx.turismo ? R(cx.turismo, 4) : '—') + (v ? ' · mín. ' + R(v.min, 2) + ' · máx. ' + R(v.max, 2) : '') + '</div>';
+    s += '<div class="linha">Hoje <b>' + (cx.comercial ? R(cx.comercial, 4) : '—') + '</b> (comercial) · turismo ' + (cx.turismo ? R(cx.turismo, 4) + (cx.turismoEst ? ' (estimado)' : '') : '—') + (v ? ' · mín. ' + R(v.min, 2) + ' · máx. ' + R(v.max, 2) : '') + '</div>';
     s += grafico({ pts: serie, banda: v ? [v.lo, v.hi] : null, meta: cx.meta ? { v: cx.meta, rot: 'câmbio da planilha ' + num(cx.meta, 2) } : null, pref: 'R$ ', casas: 2, titulo: 'Câmbio' });
     if (cx.serieTur && cx.serieTur.length) s += '<details><summary>Ver o turismo (casa de câmbio) no ano</summary>' + grafico({ pts: cx.serieTur, pref: 'R$ ', casas: 2, h: 160 }) + '</details>';
     s += '<div class="linha">Fonte: Banco Central (PTAX diária) e AwesomeAPI (agora e turismo).</div></div>';
@@ -541,7 +541,7 @@ function renderPlanilha() {
 function renderFontes() {
   const el = $('#aba-fontes'), fs = D.fontes || [];
   let s = blocoAjustes() + '<div class="card mt"><h2>O que o monitor verifica' + (NO_SITE && D.origem === 'site' ? ', 4 vezes por dia' : ', a cada hora') + '</h2><div class="rolar"><table><tr><th>Fonte</th><th>Situação</th><th class="num">Itens</th><th>Último sucesso</th></tr>' +
-    fs.map(f => '<tr><td>' + esc(f.nome) + '</td><td>' + (f.ok ? '<span class="ok">ok</span>' : '<span class="erro">erro</span> ' + esc(f.msg)) + '</td><td class="num">' + (f.itens || 0) + '</td><td>' + (f.ultimo_ok ? dt(f.ultimo_ok) + ' ' + f.ultimo_ok.slice(11, 16) : 'nunca') + '</td></tr>').join('') + '</table></div></div>';
+    fs.map(f => '<tr><td>' + esc(f.nome) + '</td><td>' + (f.ok ? '<span class="ok">ok</span>' + (f.msg ? ' <small>' + esc(f.msg) + '</small>' : '') : '<span class="erro">erro</span> ' + esc(f.msg)) + '</td><td class="num">' + (f.itens || 0) + '</td><td>' + (f.ultimo_ok ? dt(f.ultimo_ok) + ' ' + f.ultimo_ok.slice(11, 16) : 'nunca') + '</td></tr>').join('') + '</table></div></div>';
   s += '<div class="card mt"><h2>Atalhos</h2><ul>' + (D.atalhos || []).filter(a => okURL(a.url)).map(a => '<li><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.nome) + '</a></li>').join('') + '</ul>' +
     '<p class="dica-txt">Voos de ' + nomeMes(D.viagem.embarque) + ' só aparecem nos buscadores a partir de ~' + nomeMes(somaMes(isoMes(D.viagem.embarque), -11)) + ' (as companhias vendem cerca de 11 meses antes). Quando aparecerem, ative "Acompanhar preços" no Google Voos.</p></div>';
   s += '<div class="card mt"><h2>Como funciona</h2><div class="linha">' + (D.ajuda || []).map(x => '• ' + esc(x)).join('<br>') + '</div></div>';
@@ -995,12 +995,13 @@ const textoNuvem = () => ({
   falhou: '⚠️ Sem resposta agora. O que você marcar fica neste aparelho e vai para a conta quando a conexão voltar.',
   fora: '⚠️ Aqui não dá para salvar na conta: o que você marcar fica só neste aparelho.' })[NUVEM] || '';
 function blocoAjustes() {
+  const app = (D.atalhos || []).find(a => /github\.io\/minha-viagem/.test(a.url));
   const b = (v, t) => '<button type="button" data-tema="' + v + '" class="' + ((G.tema || '') === v ? 'ativo' : '') + '">' + t + '</button>';
-  const imp = '<label class="btn sec" style="cursor:pointer">⬆️ ' + (NO_SITE ? 'Abrir outro arquivo' : 'Importar') + '<input type="file" id="ajI" accept=".json,application/json" class="so-leitor"></label>';
+  const imp = '<label class="btn sec" style="cursor:pointer">⬆️ ' + (NO_SITE ? 'Abrir outro arquivo' : 'Importar') + '<input type="file" id="ajI" accept=".json,application/json,text/plain,application/octet-stream" class="so-leitor"></label>';
   let s = '<div class="card"><h2>⚙️ Ajustes</h2>';
   if (!NO_CLAUDE) s += '<div class="rotulo">Aparência</div><div class="chips">' + b('', NO_PC ? '🖥️ Igual ao Windows' : '📱 Igual ao aparelho') + b('claro', '☀️ Claro') + b('escuro', '🌙 Escuro') + '</div>';
   s += '<div class="rotulo mt">Seus dados (tarefas, documentos, cotações, euros, notas e simulação)</div>';
-  if (NO_CLAUDE) return s + '<p class="dica-txt" id="ajN">' + textoNuvem() + '</p><p class="dica-txt">Para trazer o que você marcou no painel do PC: lá, Ajustes → Exportar; aqui, Importar. O arquivo que sai daqui abre no painel do PC e no app do celular, e mostra os valores a quem abrir.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="ajE"' + (BAIXAR ? '' : ' hidden') + '>⬇️ Exportar</button>' + imp + '</div></div>';
+  if (NO_CLAUDE) return s + '<p class="dica-txt" id="ajN">' + textoNuvem() + '</p><p class="dica-txt">Para trazer o que você marcou no painel do PC: lá, Ajustes → Exportar; aqui, Importar. O arquivo que sai daqui abre no painel do PC e no app do celular, e mostra os valores a quem abrir.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="ajE"' + (BAIXAR ? '' : ' hidden') + '>⬇️ Exportar</button>' + imp + (app ? '<a class="btn sec" href="' + esc(app.url) + '" target="_blank" rel="noopener">📱 Abrir o app</a>' : '') + '</div></div>';
   if (NO_SITE) return s + '<p class="dica-txt">Ficam só neste aparelho, nunca no site. Se a planilha mudar, exporte de novo no PC e abra o arquivo aqui: o que você marcou continua.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="ajE">⬇️ Exportar cópia</button>' + imp + '<button type="button" class="btn sec" id="ajX">🗑️ Apagar deste aparelho</button></div></div>';
   return s + '<p class="dica-txt">Ficam só neste navegador. O arquivo exportado leva a viagem inteira: serve de cópia de segurança e para abrir no celular. Ele mostra os valores a quem abrir: apague do celular ou da conversa depois de usar.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="ajE">⬇️ Exportar (cópia e celular)</button>' + imp + '</div></div>';
 }

@@ -47,13 +47,14 @@
 <section id="entrada" hidden>
   <div class="card">
     <h2>🌊 Abrir a viagem</h2>
-    <p>Este app não guarda nada na internet: os valores ficam só neste aparelho. Para começar, abra o arquivo que o painel do PC gera.</p>
+    <p>Este app não guarda nada na internet: os valores ficam só neste aparelho.</p>
+    <div class="soNavegador"><p>📲 <b>Instale primeiro:</b> no menu do navegador, toque em <b>Adicionar à tela inicial</b> (no iPhone, pelo botão Compartilhar) e abra pelo ícone novo.</p>
+    <p><button type="button" class="btn sec" id="instalar" hidden>📲 Instalar no celular</button></p></div>
     <ol>
-      <li>No PC, abra o <b>Monitor da Viagem</b> e vá em <b>⚙️ Ajustes → Exportar</b>. A sua página da viagem no claude.ai também exporta, direto no celular.</li>
-      <li>Mande o arquivo <b>minha-viagem</b> para o celular (Google Drive, e-mail ou cabo).</li>
-      <li>Toque no botão e escolha o arquivo.</li>
+      <li>Gere o arquivo: na sua página da viagem no claude.ai, aqui mesmo no celular, vá em <b>⚙️ Ajustes → Exportar</b>. Ou faça isso no painel do PC e mande o arquivo para o celular (Google Drive, e-mail ou cabo).</li>
+      <li>Toque no botão e escolha o arquivo <b>minha-viagem</b>.</li>
     </ol>
-    <p><label class="btn" style="cursor:pointer">📂 Abrir o arquivo<input type="file" id="arqEntrada" accept=".json,application/json" class="so-leitor"></label></p>
+    <p><label class="btn" style="cursor:pointer">📂 Abrir o arquivo<input type="file" id="arqEntrada" accept=".json,application/json,text/plain,application/octet-stream" class="so-leitor"></label></p>
     <p class="erroE" id="erroEntrada" role="alert"></p>
   </div>
 </section>
