@@ -2,7 +2,20 @@
     "lembretes":  {
 
                   },
-    "painel_v2":  true,
+    "backfill":  {
+                     "espanha":  {
+                                     "pagina":  31,
+                                     "fim":  true
+                                 },
+                     "madri":  {
+                                   "pagina":  36,
+                                   "fim":  true
+                               },
+                     "barcelona":  {
+                                       "pagina":  21,
+                                       "fim":  true
+                                   }
+                 },
     "vistos":  {
                    "espanha voos diretos de sao paulo para madri a partir de r 3 865 com bagagem despachada":  "2026-12-22",
                    "etias o que muda para brasileiros na europa":  "2026-12-22",
@@ -11,6 +24,7 @@
                    "msc encomenda nova classe de navios com mais espaco por hospede e foco em portos menores":  "2026-12-22",
                    "etias na europa para brasileiros quando comeca a valer e o que muda":  "2026-12-22",
                    "greve no aeroporto de barcelona tem paralisacoes previstas ate janeiro":  "2026-12-22",
+                   "msc cruises vai abrir uma vila de entretenimento e um clube de praia em grand bahama":  "2026-12-22",
                    "melhores companhias de cruzeiro ranking elege as favoritas dos leitores":  "2026-12-22",
                    "american airlines libera resgate de voos da porter airlines com milhas aadvantage":  "2026-12-22",
                    "decimo terceiro salario em dolar como parte do bonus pode virar reserva internacional":  "2026-12-22",
@@ -20,7 +34,6 @@
                    "msc cruzeiros abre vendas para sua primeira temporada com embarques em singapura":  "2026-12-23",
                    "azul fidelidade oferece ate 25 de desconto em passagens nacionais":  "2026-12-22",
                    "com joao gomes seu jorge e ney matogrosso dominguinho em alto mar estreia no msc divina":  "2026-12-22",
-                   "costa cruzeiros anuncia programacao de 2027 2028 e mantem dois navios na america do sul":  "2026-12-22",
                    "estrategia turismo 2035 e apresentada a 15 de dezembro na fundacao champalimaud em lisboa":  "2026-12-22",
                    "reveillon em barcelona dancar em um hotel ate as 6h a partir de 15":  "2026-12-22",
                    "europa novas regras e taxas vao afetar os turistas em 2027":  "2026-12-22",
@@ -31,14 +44,13 @@
                    "ainda nao faz parte do clube smiles assine agora e ganhe 10 mil milhas bonus assinando o p":  "2026-12-22",
                    "ultimo dia para assinar o clube livelo e turbinar seu acumulo no festival de pontos":  "2026-12-22",
                    "economia na viagem hoteis ibis budget a partir de r 131":  "2026-12-22",
-                   "gere dolar a r 2 90 com os pontos livelo da campanha do arq":  "2026-12-22",
+                   "faca o upgrade para o clube livelo premium e receba ate 378 000 pontos":  "2026-12-22",
                    "17 excelentes promocoes de passagens hoteis pacotes e muito mais para voce aproveitar hoje":  "2026-12-22",
-                   "msc seaview cancela escalas em buenos aires veja as datas afetadas":  "2026-12-22",
                    "prorrogado taxa zero na conversao de dolar ou euro ao abrir uma conta nomad":  "2026-12-22",
                    "msc cruzeiros estreia em singapura com viagens de ate 23 noites pela asia":  "2026-12-22",
                    "msc cruzeiros prepara nova geracao de navios para explorar destinos menos acessiveis":  "2026-12-23",
                    "msc cruzeiros lanca promocao de verao com ate 25 de desconto":  "2026-12-22",
-                   "msc cruises vai abrir uma vila de entretenimento e um clube de praia em grand bahama":  "2026-12-22",
+                   "organize a casa e acumule pontos portoplus":  "2026-12-22",
                    "cartoes de credito que acumulam 4 pontos ou mais por dolar gasto":  "2026-12-23",
                    "costa cruzeiros abre temporada 2027 2028 com viagens pela patagonia litoral brasileiro e e":  "2026-12-22",
                    "fim da linha corazul cancela toda a temporada de cruzeiros 2026 2027 no brasil apos inicio":  "2026-12-22",
@@ -55,7 +67,7 @@
                    "voe de fortaleza para paris a partir de 89 mil milhas smiles taxas":  "2026-12-22",
                    "10 mercados de natal na europa para visitar em 2026 veja datas e o que torna cada um espec":  "2026-12-22",
                    "costa cruzeiros tera dois navios na temporada 2027 2028 na america do sul":  "2026-12-22",
-                   "costa cruzeiros anuncia temporada 2027 2028 com escalas em salvador e ilheus":  "2026-12-22",
+                   "gere dolar a r 2 90 com os pontos livelo da campanha do arq":  "2026-12-22",
                    "primavera na espanha voos diretos para madri a partir de r 3 538 saindo de sao paulo com b":  "2026-12-22",
                    "jogadores brasileiros no barcelona a lista completa dos 40 que vestiram a camisa":  "2026-12-22",
                    "como acumular pontos esfera nas suas compras do fim de ano":  "2026-12-22",
@@ -66,20 +78,21 @@
                    "lufthansa oferece 60 de bonus na compra de milhas emita a executiva latam pelo miles more":  "2026-12-22",
                    "msc cruzeiros abre vendas para 1 temporada de embarques em singapura":  "2026-12-22",
                    "livelo oferece ate 375 000 pontos na adesao dos clubes essencial especial e premium":  "2026-12-22",
+                   "europa 2x1 passagens aereas para 2 destinos na europa a partir de r 4 349 saindo de sao pa":  "2026-12-22",
                    "ultimos dias promocao da nomad tem dolar ou euro com taxa zero para novos clientes":  "2026-12-22",
                    "real seguro viagem alerta sobre nova autorizacao europeia etias e regras de embarque para ":  "2026-12-22",
                    "prorrogado cliente nubank ultravioleta pode ativar o modo latam pass e ganhar 35 de bonus ":  "2026-12-22",
                    "pacote de bebidas da msc cruzeiros custa 10 por noite na promocao de verao":  "2026-12-22",
                    "como viajar de porto velho para a europa depois do primeiro episodio muita gente perguntou":  "2026-12-22",
                    "cartao latam pass itau oferece o dobro de milhas para compras internacionais":  "2026-12-22",
-                   "msc cruzeiros oferece 20 de desconto em cruzeiros da temporada 2026 2027 na america do sul":  "2026-12-22",
-                   "cruzeiros da disney oferecem experiencia vip para assistir ao show de fogos veja quanto cu":  "2026-12-22",
+                   "bordado madeira apresentado em festival de artesanato em barcelona":  "2026-12-22",
+                   "confiram os e mails smiles oferece cupom de 80 de desconto para compra de milhas":  "2026-12-22",
+                   "costa cruzeiros anuncia dois navios para temporada 2027 2028 no brasil":  "2026-12-22",
                    "conheca os melhores navios de cruzeiro para 2027":  "2026-12-22",
                    "muito barato voe para a cidade do cabo a partir de 73 mil milhas smiles taxas":  "2026-12-23",
                    "alerta de passagens ppv trechos no azul fidelidade a partir de 3 500 pontos taxas":  "2026-12-22",
                    "arq vale a pena conta global cartao taxas e seguranca":  "2026-12-22",
                    "espanha e asia combine promos e visite madri tailandia ou china a partir de r 6 173 saindo":  "2026-12-22",
-                   "assine o clube 1 000 da smiles com cupom e receba 15 mil milhas na hora":  "2026-12-22",
                    "vai viajar para a europa conheca as novas regras de imigracao e saiba como evitar transtor":  "2026-12-22",
                    "oportunidade viagem 2 1 conheca a espanha e a georgia ou o azerbaijao na mesma viagem a pa":  "2026-12-22",
                    "alerta ppv passagens internacionais a partir de 29 000 milhas smiles taxas":  "2026-12-22",
@@ -88,7 +101,6 @@
                    "radar ppv resumo das promocoes de acumulo e transferencia de pontos do dia 21 de dezembro ":  "2026-12-22",
                    "pf lanca novo formulario de solicitacao de passaporte integrado ao gov br policia federal":  "2026-12-22",
                    "trecho para punta cana a partir de 75 mil pontos azul taxas":  "2026-12-22",
-                   "marca de luxo do grupo msc explora journeys anuncia volta dos cruzeiros a venezuela":  "2026-12-22",
                    "em despedida do msc musica porto de santos volta a reunir quatro navios de cruzeiro":  "2026-12-22",
                    "vai viajar para a europa entidades alertam para filas na imigracao e risco de perda de voo":  "2026-12-22",
                    "msc cruzeiros lanca promocao para o verao de 2027 com 12 cruzeiros a partida de lisboa":  "2026-12-22",
@@ -105,6 +117,7 @@
                    "estao abertas as vendas da costa cruzeiros para a temporada 2027 2028 na america do sul co":  "2026-12-22",
                    "retrospectiva 2026 as melhores promocoes de compra de pontos e milhas":  "2026-12-22",
                    "msc lanca promocao com ate 25 de desconto e pacote de bebidas na temporada 2026 2027":  "2026-12-22",
+                   "nova classe de navios da msc cruzeiros vai ter propulsao a gnl e sistema complementar de b":  "2026-12-23",
                    "costa cruzeiros abre vendas da temporada 2027 2028 na america do sul com dois navios":  "2026-12-22",
                    "como aproveitar promocoes de compra de milhas para emitir passagens":  "2026-12-22",
                    "termina hoje abra sua conta nomad com taxa zero na conversao de dolar ou euro":  "2026-12-22",
@@ -115,25 +128,26 @@
                    "msc cruzeiros anuncia expansao no sudeste asiatico com embarques ineditos a partir de sing":  "2026-12-22",
                    "conta nomad vale a pena veja a nossa analise completa 2026":  "2026-12-22",
                    "shopping latam pass acumule ate 10 milhas por real gasto no magalu":  "2026-12-23",
+                   "costa cruzeiros anuncia temporada 2027 2028 com escalas em salvador e ilheus":  "2026-12-22",
                    "prorrogado 75 de desconto na contratacao do seguro viagem allianz":  "2026-12-22",
                    "nova campanha da celestyal cruises ate 50 de desconto em cruzeiros pelo mediterraneo":  "2026-12-22",
-                   "msc musica sofre falha de energia e fica parado apos deixar o porto de santos":  "2026-12-22",
                    "conta gov br simplifica solicitacao de passaporte a policia federal":  "2026-12-22",
                    "receba ate 375 000 pontos ao assinar o clube livelo cpm a partir de r 22 45":  "2026-12-22",
                    "categorias da smiles como conquistar cada status e quais os beneficios":  "2026-12-22",
                    "ultimo dia cartoes azul itau com a primeira anuidade gratis e ate 40 mil pontos bonus":  "2026-12-22",
                    "msc cruzeiros oferece 20 de desconto em toda a temporada 2026 2027 na america do sul":  "2026-12-22",
-                   "costa cruzeiros anuncia dois navios para temporada 2027 2028 no brasil":  "2026-12-22",
-                   "rainha isabel 12 viagens adicionais ao mediterraneo em 2027":  "2026-12-22",
+                   "costa cruzeiros anuncia programacao de 2027 2028 e mantem dois navios na america do sul":  "2026-12-22",
                    "viaje pelo brasil usando a partir de 3 628 milhas latam pass taxas":  "2026-12-22",
                    "uniao europeia planeja aplicativo que cria versao digital do passaporte conheca o projeto":  "2026-12-22",
                    "radar ppv resumo das promocoes de acumulo e transferencia de pontos do dia 11 de dezembro ":  "2026-12-22",
                    "europa com bagagem passagens aereas para portugal espanha italia e outros destinos a parti":  "2026-12-23",
-                   "etihad airways tera voos diarios para malta durante o verao europeu":  "2026-12-22",
+                   "msc seaview cancela escalas em buenos aires veja as datas afetadas":  "2026-12-22",
                    "europa de executiva passagens aereas a partir de r 10 392 ida e volta saindo de sao paulo ":  "2026-12-22",
                    "vale a pena participar da campanha do arq com a livelo":  "2026-12-22",
-                   "organize a casa e acumule pontos portoplus":  "2026-12-22",
                    "promocao de natal revolut ganhe ate 5 mil milhas ao abrir sua conta e aproveite dolar e eu":  "2026-12-22",
+                   "entrar na argentina em 2027 documentos rg passaporte e carta verde":  "2026-12-22",
+                   "cruzeiros da disney oferecem experiencia vip para assistir ao show de fogos veja quanto cu":  "2026-12-22",
+                   "rainha isabel 12 viagens adicionais ao mediterraneo em 2027":  "2026-12-22",
                    "espanha passagens aereas para madri ou barcelona a partir de r 3 451 ida e volta com bagag":  "2026-12-22",
                    "celestyal estreia se nos cruzeiros em lisboa a procura de passageiros portugueses":  "2026-12-22",
                    "como e o msc virtuosa atracoes restaurantes e dicas para o maior navio no brasil":  "2026-12-22",
@@ -156,20 +170,19 @@
                    "termina 18h receba ate 375 000 pontos ao assinar o clube livelo cpm a partir de r 22 45":  "2026-12-23",
                    "segue valendo ganhe ate 18 mil pontos azul fidelidade na primeira conversao da nomad":  "2026-12-22",
                    "esfera no app santander saiba como acumular e resgatar seus pontos":  "2026-12-22",
-                   "brasileiros precisarao de autorizacao eletronica para viajar a europa a partir de 2027":  "2026-12-22",
                    "costa cruzeiros lanca summer sale com ate 25 de desconto e r 400 em credito a bordo":  "2026-12-22",
                    "o bilhete simples passa a custar 3 euros eis todos os precos dos transportes publicos de b":  "2026-12-22",
-                   "confiram os e mails smiles oferece cupom de 80 de desconto para compra de milhas":  "2026-12-22",
+                   "marca de luxo do grupo msc explora journeys anuncia volta dos cruzeiros a venezuela":  "2026-12-22",
                    "msc cruzeiros oferece ate 25 de desconto em cruzeiros da temporada":  "2026-12-22",
                    "5 ideias do que fazer com a familia no hotel jequitimar nas ferias de janeiro":  "2026-12-22",
-                   "bordado madeira apresentado em festival de artesanato em barcelona":  "2026-12-22",
-                   "europa 2x1 passagens aereas para 2 destinos na europa a partir de r 4 349 saindo de sao pa":  "2026-12-22",
+                   "assine o clube 1 000 da smiles com cupom e receba 15 mil milhas na hora":  "2026-12-22",
+                   "msc musica sofre falha de energia e fica parado apos deixar o porto de santos":  "2026-12-22",
                    "onde ver navios de cruzeiro em santos melhores pontos horarios e dias com mais movimento":  "2026-12-22",
                    "celebrity cruises vai atingir nirvana em 2031":  "2026-12-22",
-                   "faca o upgrade para o clube livelo premium e receba ate 378 000 pontos":  "2026-12-22",
-                   "nova classe de navios da msc cruzeiros vai ter propulsao a gnl e sistema complementar de b":  "2026-12-23",
+                   "brasileiros precisarao de autorizacao eletronica para viajar a europa a partir de 2027":  "2026-12-22",
+                   "etihad airways tera voos diarios para malta durante o verao europeu":  "2026-12-22",
                    "compre pontos livelo com 55 de desconto na compra de pontos 5 extra no pix":  "2026-12-22",
-                   "entrar na argentina em 2027 documentos rg passaporte e carta verde":  "2026-12-22",
+                   "msc cruzeiros oferece 20 de desconto em cruzeiros da temporada 2026 2027 na america do sul":  "2026-12-22",
                    "pf reprime trafico de pessoas para exploracao sexual na europa policia federal":  "2026-12-22",
                    "alerta de passagens ppv trechos pelo brasil a partir de 9 800 milhas smiles taxas":  "2026-12-22",
                    "bom preco voos de sao paulo para a europa com bagagem despachada a partir de r 3 183 ida e":  "2026-12-22",
@@ -183,27 +196,27 @@
                },
     "pendentes":  0,
     "cambio":  {
-                   "EUR":  {
-                               "ultimo":  6.0437
-                           },
                    "USD":  {
-                               "ultimo":  5.6601
+                               "ultimo":  5.6635
+                           },
+                   "EUR":  {
+                               "ultimo":  6.0622
                            }
                },
     "cot":  {
-                "EUR":  {
-                            "C":  6.0437,
-                            "T":  6.4688,
-                            "Quando":  "2026-12-23 08:38:10",
-                            "Fonte":  "AwesomeAPI",
-                            "Var":  -0.206401
-                        },
                 "USD":  {
-                            "C":  5.6601,
-                            "T":  6.05835,
-                            "Quando":  "2026-12-23 10:44:05",
-                            "Fonte":  "AwesomeAPI",
-                            "Var":  0.008838
+                            "C":  5.6635,
+                            "T":  null,
+                            "Quando":  "22/12/2026",
+                            "Fonte":  "Banco Central (PTAX)",
+                            "Var":  -0.21846755580613442
+                        },
+                "EUR":  {
+                            "C":  6.0622,
+                            "T":  null,
+                            "Quando":  "22/12/2026",
+                            "Fonte":  "Banco Central (PTAX)",
+                            "Var":  -0.2845628752364604
                         }
             },
     "fontes":  {
@@ -266,16 +279,16 @@
                    "Melhores Destinos (busca: barcelona)":  {
                                                                 "itens":  10,
                                                                 "msg":  "",
-                                                                "quando":  "2026-12-23T11:39:42",
+                                                                "quando":  "2026-12-23T11:43:43",
                                                                 "ok":  true,
-                                                                "ultimo_ok":  "2026-12-23T11:39:42"
+                                                                "ultimo_ok":  "2026-12-23T11:43:43"
                                                             },
                    "Melhores Destinos (busca: europa)":  {
                                                              "itens":  10,
                                                              "msg":  "",
-                                                             "quando":  "2026-12-23T11:39:42",
+                                                             "quando":  "2026-12-23T11:43:43",
                                                              "ok":  true,
-                                                             "ultimo_ok":  "2026-12-23T11:39:42"
+                                                             "ultimo_ok":  "2026-12-23T11:43:43"
                                                          },
                    "Google Notícias: passagens Barcelona promoção when:7d":  {
                                                                                  "itens":  10,
@@ -301,9 +314,9 @@
                    "Melhores Destinos":  {
                                              "itens":  10,
                                              "msg":  "",
-                                             "quando":  "2026-12-23T11:39:42",
+                                             "quando":  "2026-12-23T11:43:43",
                                              "ok":  true,
-                                             "ultimo_ok":  "2026-12-23T11:39:42"
+                                             "ultimo_ok":  "2026-12-23T11:43:43"
                                          },
                    "Google Notícias: seguro viagem Europa desconto when:30d":  {
                                                                                    "itens":  39,
@@ -322,9 +335,9 @@
                    "Histórico de promoções de passagem (Melhores Destinos)":  {
                                                                                   "itens":  100,
                                                                                   "msg":  "",
-                                                                                  "quando":  "2026-12-23T11:39:42",
+                                                                                  "quando":  "2026-12-23T11:43:43",
                                                                                   "ok":  true,
-                                                                                  "ultimo_ok":  "2026-12-23T11:39:42"
+                                                                                  "ultimo_ok":  "2026-12-23T11:43:43"
                                                                               },
                    "Calendário de preços: Costa Pacifica":  {
                                                                 "itens":  40,
@@ -336,15 +349,15 @@
                    "Portal World Cruises":  {
                                                 "itens":  9,
                                                 "msg":  "",
-                                                "quando":  "2026-12-23T11:39:42",
+                                                "quando":  "2026-12-23T11:43:43",
                                                 "ok":  true,
-                                                "ultimo_ok":  "2026-12-23T11:39:42"
+                                                "ultimo_ok":  "2026-12-23T11:43:43"
                                             },
                    "Câmbio agora (AwesomeAPI)":  {
-                                                     "itens":  2,
-                                                     "msg":  "",
-                                                     "quando":  "2026-12-23T11:39:42",
-                                                     "ok":  true,
+                                                     "itens":  0,
+                                                     "msg":  "HTTP 429",
+                                                     "quando":  "2026-12-23T11:43:43",
+                                                     "ok":  false,
                                                      "ultimo_ok":  "2026-12-23T11:39:42"
                                                  },
                    "Google Notícias: passaporte Polícia Federal when:14d":  {
@@ -378,9 +391,9 @@
                    "Passageiro de Primeira":  {
                                                   "itens":  30,
                                                   "msg":  "",
-                                                  "quando":  "2026-12-23T11:39:42",
+                                                  "quando":  "2026-12-23T11:43:43",
                                                   "ok":  true,
-                                                  "ultimo_ok":  "2026-12-23T11:39:42"
+                                                  "ultimo_ok":  "2026-12-23T11:43:43"
                                               },
                    "Calendário de preços: MSC Seaview":  {
                                                              "itens":  44,
@@ -392,9 +405,9 @@
                    "Pontos pra Voar":  {
                                            "itens":  20,
                                            "msg":  "",
-                                           "quando":  "2026-12-23T11:39:42",
+                                           "quando":  "2026-12-23T11:43:43",
                                            "ok":  true,
-                                           "ultimo_ok":  "2026-12-23T11:39:42"
+                                           "ultimo_ok":  "2026-12-23T11:43:43"
                                        },
                    "Google Notícias: ETIAS brasileiros when:30d":  {
                                                                        "itens":  10,
@@ -420,9 +433,9 @@
                    "Melhores Destinos (busca: cruzeiro)":  {
                                                                "itens":  10,
                                                                "msg":  "",
-                                                               "quando":  "2026-12-23T11:39:42",
+                                                               "quando":  "2026-12-23T11:43:43",
                                                                "ok":  true,
-                                                               "ultimo_ok":  "2026-12-23T11:39:42"
+                                                               "ultimo_ok":  "2026-12-23T11:43:43"
                                                            },
                    "Calendário de preços: MSC Seashore":  {
                                                               "itens":  25,
@@ -447,22 +460,9 @@
     "cruzeiros":  {
 
                   },
-    "ultima":  "2026-12-23T11:39:42",
+    "ultima":  "2026-12-23T11:43:43",
     "total":  {
 
               },
-    "backfill":  {
-                     "espanha":  {
-                                     "pagina":  31,
-                                     "fim":  true
-                                 },
-                     "madri":  {
-                                   "pagina":  36,
-                                   "fim":  true
-                               },
-                     "barcelona":  {
-                                       "pagina":  21,
-                                       "fim":  true
-                                   }
-                 }
+    "painel_v2":  true
 }
