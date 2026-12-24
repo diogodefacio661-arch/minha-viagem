@@ -65,7 +65,7 @@
       const q = (p.calendario || []).find(x => x.slug === n.slug);
       if (!q || !q.saidas.length || !(q.quando > n.quando)) return;
       n.saidas = q.saidas; n.quando = q.quando;
-      d.opcoes.filter(o => (n.opcoes || []).indexOf(o.id) >= 0).forEach(o => {
+      d.opcoes.concat((d.brasil || {}).opcoes || []).filter(o => (n.opcoes || []).indexOf(o.id) >= 0).forEach(o => {
         const s = n.saidas.find(x => x.d === o.embarque && x.n === 7); if (s) precoNovo(o, s.p, n.quando);
       });
     });

@@ -31,7 +31,7 @@ $Agora  = Get-Date
 $Hoje   = $Agora.ToString('yyyy-MM-dd')
 $NomeMoeda  = @{ EUR = 'Euro'; USD = 'Dólar' }
 $IconeMoeda = @{ EUR = '💶'; USD = '💵' }
-$PlanilhaTexto = $null
+$PlanilhaTexto = $null; $Brasil = $null
 if (-not (Test-Path -LiteralPath $Dados)) { New-Item -ItemType Directory -Path $Dados | Out-Null }
 
 # ---------------------------------------------------------------- utilidades
@@ -427,10 +427,11 @@ function Update-Calendario {
     if (-not ($c.saidas -is [hashtable])) { $c.saidas = @{} }
     $ult = Get-Data $c.quando
     if ($ult -and ($Agora - $ult).TotalHours -lt $horas -and -not $LerTudo) { continue }
-    $nomeF = 'Calendário de preços: ' + $nv.nome
-    $r = Get-Url ('https://clubedoscruzeiros.com.br/navio/' + $slug + '/')
+    $pag = [string]$nv.pslug; if (-not $pag) { $pag = $slug }; $porto = [string]$nv.porto; if (-not $porto) { $porto = [string]$cfg.calendario.porto }
+    $nomeF = 'Calendário de preços: ' + $nv.nome + $(if ($nv.porto) { ' (' + $nv.porto + ')' } else { '' })
+    $r = Get-Url ('https://clubedoscruzeiros.com.br/navio/' + $pag + '/')
     if (-not $r.Ok) { Set-Fonte $nomeF $false $r.Erro 0; continue }
-    $lst = Read-PaginaNavio (Get-TextoUrl $r) ([string]$cfg.calendario.porto)
+    $lst = Read-PaginaNavio (Get-TextoUrl $r) $porto
     if ($lst.Count -eq 0) { Set-Fonte $nomeF $false 'a página abriu, mas não achei as saídas (o site pode ter mudado)' 0; continue }
     $vistos = @{}
     foreach ($s in $lst) {
@@ -453,7 +454,7 @@ function Update-Calendario {
   }
   if ($mudou) { Save-Texto $ArqCal (ConvertTo-Json -InputObject $cal -Depth 6 -Compress) }
   # aviso: outra data do mesmo navio, perto da escolhida, ficou mais barata
-  foreach ($o in @($cfg.opcoes)) {
+  foreach ($o in @((@($cfg.opcoes) + @($cfg.brasil.opcoes)) | Where-Object { $_ })) {
     $nv = @($cfg.calendario.navios) | Where-Object { @($_.opcoes) -contains $o.id } | Select-Object -First 1
     if (-not $nv -or -not $o.janela -or -not ($cal[[string]$nv.slug] -is [hashtable])) { continue }
     $sd = $cal[[string]$nv.slug].saidas; $minha = $sd[([string]$o.embarque + '|7')]
@@ -645,7 +646,9 @@ function Get-DadosPublicos($Series, $AerHist, $Cal) {
       $a = $c.saidas[$k]; if ($a.sumiu) { continue }
       [ordered]@{ d = $k.Substring(0, 10); n = [int]$k.Substring(11); p = [double]$a.p; ant = $(if ($a.ant) { [double]$a.ant } else { $null }); dt = [string]$a.dt }
     })
-    [ordered]@{ slug = [string]$nv.slug; nome = [string]$nv.nome; cia = [string]$nv.cia; ano = [string]$nv.ano; opcoes = @(@($nv.opcoes) | Where-Object { $_ }); quando = [string]$c.quando; saidas = $ss }
+    $x = [ordered]@{ slug = [string]$nv.slug; nome = [string]$nv.nome; cia = [string]$nv.cia; ano = [string]$nv.ano; opcoes = @(@($nv.opcoes) | Where-Object { $_ }); quando = [string]$c.quando; saidas = $ss }
+    foreach ($k in 'regiao', 'porto', 'pslug', 'portoSlug') { if ($nv.$k) { $x[$k] = [string]$nv.$k } }
+    $x
   })
   return $d
 }

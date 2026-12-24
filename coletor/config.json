@@ -53,6 +53,8 @@
    "cruzeiro Mediterrâneo promoção when:14d",
    "cruzeiro \"hóspedes grátis\" when:30d",
    "MSC Cruzeiros (promoção OR desconto) when:14d",
+   "cruzeiro Brasil promoção when:14d",
+   "\"MSC Virtuosa\" when:30d",
    "hotel Barcelona promoção when:30d",
    "seguro viagem Europa desconto when:30d",
    "IOF câmbio viagem when:7d",
@@ -359,6 +361,28 @@
     "nome": "Costa Pacifica",
     "cia": "Costa",
     "ano": "2009",
+    "horas": 3
+   },
+   {
+    "slug": "msc-virtuosa-santos",
+    "pslug": "msc-virtuosa",
+    "portoSlug": "santos",
+    "porto": "Santos",
+    "regiao": "brasil",
+    "nome": "MSC Virtuosa",
+    "cia": "MSC",
+    "ano": "2021",
+    "horas": 3
+   },
+   {
+    "slug": "msc-musica-rio",
+    "pslug": "msc-musica",
+    "portoSlug": "rio-de-janeiro",
+    "porto": "Rio de Janeiro",
+    "regiao": "brasil",
+    "nome": "MSC Musica",
+    "cia": "MSC",
+    "ano": "2006",
     "horas": 3
    }
   ]
