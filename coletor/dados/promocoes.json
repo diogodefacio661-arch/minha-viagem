@@ -2812,5 +2812,33 @@
         "alvo":  false,
         "ano2028":  false,
         "resumo":  ""
+    },
+    {
+        "titulo":  "Grupos.promo: Veja como receber ofertas de pontos e milhas pelo WhatsApp sem pagar nada",
+        "link":  "https://passageirodeprimeira.com/grupos-promo-gratuitos-whatsapp/",
+        "fonte":  "Passageiro de Primeira",
+        "publicado":  "2026-12-23T18:00:12",
+        "visto":  "2026-12-24T10:04:12",
+        "categoria":  "Milhas e pontos",
+        "icone":  "🎯",
+        "preco":  null,
+        "foco":  false,
+        "alvo":  false,
+        "ano2028":  false,
+        "resumo":  "Os grupos gratuitos do grupos.promo estão bombando! Você pode entrar em cinco grupos temáticos, como Cupons e Ofertas, Radar das Milhas e Alerta Câmbio, tudo de graça e direto no seu WhatsApp. Não fique de fora das melhores oportunidades..."
+    },
+    {
+        "titulo":  "Vai a São Paulo? Confira hotéis perto da Avenida Paulista a partir de R$ 150",
+        "link":  "https://pontospravoar.com/vai-sao-paulo-confira-hoteis-perto-avenida-paulista-150-reais/",
+        "fonte":  "Pontos pra Voar",
+        "publicado":  "2026-12-24T09:00:54",
+        "visto":  "2026-12-24T10:04:12",
+        "categoria":  "Hospedagem e seguro",
+        "icone":  "🏨",
+        "preco":  150,
+        "foco":  false,
+        "alvo":  false,
+        "ano2028":  false,
+        "resumo":  "A região da Avenida Paulista é uma das mais procuradas por quem visita São Paulo. Para facilitar seu planejamento, selecionamos hotéis próximos ao endereço, com diárias a partir de R$ 150. Confira as opções e encontre a hospedagem ideal ..."
     }
 ]
