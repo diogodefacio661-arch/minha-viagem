@@ -323,7 +323,7 @@ function renderResumo() {
   const sim = calcula(op, S), pl = np === 5 && op.totalPlanilhaComCartao ? op.totalPlanilhaComCartao : c.planilha, difPl = c.total - pl;
   // causas da diferença em relação à planilha
   const causas = c.linhas.map(l => ({ nome: l.nome, d: l.v - (l.planilha || 0) })).filter(x => Math.abs(x.d) >= 50).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 4);
-  let s = blocoGuia() + blocoOpcoes('resumo') + blocoNovidades(op);
+  let s = avisoArquivo() + blocoGuia() + blocoOpcoes('resumo') + blocoNovidades(op);
   s += '<div class="card"><div class="heroi"><div>';
   s += '<div class="rotulo">Quanto a viagem custa hoje · ' + esc(op.curto) + ' · ' + quemTxt(np) + '</div>';
   s += '<div class="gigante">' + R(c.total) + '</div>' + (np > 1 ? '<div class="linha"><b>' + R(c.total / np) + '</b> por pessoa</div>' : '');
@@ -1393,11 +1393,38 @@ function renderBarra() {
 function medeBarra() { const f = $('.fixa'); if (f) document.documentElement.style.setProperty('--fix', (getComputedStyle(f).position === 'sticky' ? f.offsetHeight : 0) + 'px'); }
 $('#regbar').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return; const x = b.dataset;
-  if (x.reg) { if (!DS[x.reg]) return avisar('Os dados do Brasil ainda não estão neste aparelho. Salvem de novo o arquivo no painel do PC, em Ajustes, e abram aqui.'); poeRegiao(x.reg); }
+  if (x.reg) { if (!DS[x.reg]) return faltaBrasil(); poeRegiao(x.reg); }
   else if (x.n) poeN(+x.n);
   else if (x.ver) { mostrarAba('simulador'); window.scrollTo(0, 0); }
 });
 window.addEventListener('resize', medeBarra);
+// ---------------------------------------------------------------- o arquivo aberto neste aparelho é de antes da viagem pelo Brasil
+// no app, a viagem vem do arquivo. Sem o Brasil dentro dele, o próprio aviso escolhe o arquivo novo e abre direto no Brasil.
+const arqDe = () => dt((window.DADOS_PC || D0).gerado);
+const avisoArquivo = () => NO_SITE && !DS.brasil ? '<div class="aviso atencao" style="margin-bottom:14px">🌴 <b>Falta o arquivo novo para ver o Brasil.</b> O que está aberto aqui é de ' + arqDe() + '. Escolha o <b>minha‑viagem</b> mais recente, que fica em Downloads: o que você marcou continua.<div class="acoesD"><button type="button" class="btn" data-novoarq="1">📂 Escolher o arquivo novo</button></div></div>' : '';
+function faltaBrasil() {
+  if (!NO_SITE) return avisar('Esta cópia é de antes da viagem pelo Brasil. Abra a página atualizada.');
+  janela('🌴 Falta só o arquivo novo: o que está aberto aqui é de ' + arqDe() + ' e não tem o Brasil. Escolha o minha‑viagem mais recente, que fica em Downloads. O que você marcou continua.', [{ t: '📂 Escolher o arquivo novo', f: escolherArquivo }, { t: 'Agora não', sec: 1 }]);
+}
+function escolherArquivo() {
+  let i = $('#arqNovo');
+  if (!i) {
+    i = document.createElement('input'); i.type = 'file'; i.id = 'arqNovo'; i.className = 'so-leitor'; i.tabIndex = -1; i.setAttribute('aria-label', 'Arquivo da viagem'); i.accept = '.json,application/json,text/plain,application/octet-stream';
+    i.addEventListener('change', () => { const f = i.files[0]; i.value = ''; if (f) f.text().then(abrirNovo).catch(() => avisar('Não consegui ler este arquivo.')); }); document.body.appendChild(i);
+  }
+  i.click();
+}
+function abrirNovo(texto) {
+  let x = null; try { x = JSON.parse(texto); } catch (e) { }
+  const outro = t => janela(t, [{ t: '📂 Escolher outro', f: escolherArquivo }, { t: 'Cancelar', sec: 1 }]);
+  if (!x || x.tipo !== 'monitor-viagem' || !x.dados) return outro('Este não é o arquivo da viagem. O nome dele começa com minha‑viagem e termina com a data.');
+  if (!x.dados.brasil) return outro('Este arquivo é de ' + dt(x.quando) + ' e também não tem o Brasil. Escolha um mais novo ou exporte outro no painel do PC, em Ajustes.');
+  try { localStorage.setItem(CHAVE_REG, 'brasil'); } catch (e) { }
+  return window.VIAGEM.usar(x, false).catch(e => avisar('Não consegui guardar neste aparelho: ' + (e && e.message || e) + '. Em janela anônima o navegador não deixa guardar.'));
+}
+document.addEventListener('click', ev => { if (ev.target.closest('[data-novoarq]')) escolherArquivo(); });
+const abreBrasil = () => { if (location.hash === '#brasil') setTimeout(() => { if (DS.brasil) poeRegiao('brasil'); else faltaBrasil(); }); };          // endereço que já abre no Brasil
+abreBrasil(); window.addEventListener('hashchange', abreBrasil);
 function aoTrocarRegiao() { calSlug = null; calSel = null; PORTO_SEL = ''; TROCA = ''; }
 
 // ---------------------------------------------------------------- promoções que interessam a cada viagem
@@ -1504,7 +1531,7 @@ function paresDatas(b, e, l) {                                                  
     l.map(x => '<tr class="' + (x.p.op.id === b.op.id && x.q.op.id === e.op.id ? 'mudou' : '') + '"><td>' + esc(x.p.op.curto) + '</td><td>' + esc(x.q.op.curto) + '</td><td>' + (x.ch ? '<span class="sobe">⛔ as datas se chocam</span>' : (x.pri ? 'Brasil, depois Europa' : 'Europa, depois Brasil') + '<div class="nota">' + (x.pri ? difDias(x.p.fim, x.q.ini) : difDias(x.q.fim, x.p.ini)) + ' dias entre uma e outra</div>') + '</td><td class="num"><b>' + R(x.t) + '</b></td><td class="num">' + R(guardarPara([x.p, x.q])) + '</td><td><button type="button" class="btn sec peq" data-par="' + esc(x.p.op.id + '|' + x.q.op.id) + '">Comparar</button></td></tr>').join('') + '</table></div></div>';
 }
 function renderComparar() {
-  const el = $('#aba-comparar'); if (!DS.brasil) { el.innerHTML = '<p class="vazio">Os dados do Brasil ainda não estão neste aparelho. Salvem de novo o arquivo no painel do PC, em Ajustes, e abram aqui.</p>'; return; }
+  const el = $('#aba-comparar'); if (!DS.brasil) { el.innerHTML = avisoArquivo() || '<p class="vazio">Esta cópia é de antes da viagem pelo Brasil.</p>'; return; }
   const b = contaCmp('brasil'), e = contaCmp('europa'), par = [b, e], mx = Math.max(b.t, e.t), d = b.t - e.t, soma = b.t + e.t, bn = b.nota, en = e.nota, junto = guardarPara(par);
   const maisN = bn && en ? (Math.abs(bn.f - en.f) < .05 ? null : bn.f > en.f ? b : e) : null, maisB = Math.abs(d) < 300 ? null : d < 0 ? b : e;
   let s = '<p class="dica-txt">As duas viagens na mesma régua: a mesma conta, as mesmas 7 categorias e os mesmos pesos da planilha. Mudem a opção e o número de pessoas de cada lado.</p>';
