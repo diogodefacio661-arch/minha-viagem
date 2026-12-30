@@ -6270,5 +6270,61 @@
         "alvo":  false,
         "ano2028":  false,
         "resumo":  ""
+    },
+    {
+        "titulo":  "Ainda dá tempo! 6 cruzeiros temáticos para fazer nesta temporada a partir de R$ 2.538 por pessoa",
+        "link":  "https://www.melhoresdestinos.com.br/cruzeiros-tematicos-janeiro-2027.html",
+        "fonte":  "Melhores Destinos",
+        "publicado":  "2026-12-30T05:00:53",
+        "visto":  "2026-12-30T08:04:01",
+        "categoria":  "Cruzeiros",
+        "icone":  "🚢",
+        "preco":  2538,
+        "foco":  false,
+        "alvo":  false,
+        "ano2028":  false,
+        "resumo":  "A temporada de cruzeiros no Brasil já está a todo vapor! E, se você tem vontade de combinar uma viagem de navio com shows dos seus artistas favoritos, saiba que ainda dá tempo de embarcar em um dos cruzeiros temáticos da temporada 2026/2..."
+    },
+    {
+        "titulo":  "Hotéis no Rio de Janeiro: aproveite diárias a partir de R$ 216",
+        "link":  "https://pontospravoar.com/hoteis-rio-de-janeiro-aproveite-diarias-216-reais/",
+        "fonte":  "Pontos pra Voar",
+        "publicado":  "2026-12-30T08:00:09",
+        "visto":  "2026-12-30T08:04:01",
+        "categoria":  "Hospedagem e seguro",
+        "icone":  "🏨",
+        "preco":  216,
+        "foco":  false,
+        "alvo":  false,
+        "ano2028":  false,
+        "resumo":  "Seja para uma viagem de lazer, um fim de semana ou compromissos profissionais, o Rio de Janeiro oferece diferentes possibilidades de roteiro. Para ajudar no planejamento, selecionamos hotéis com diárias a partir de R$ 216. Confira as alt..."
+    },
+    {
+        "titulo":  "Com Ana Castela e Alok, Réveillon em Alto-Mar parte de Santos a bordo do MSC Divina",
+        "link":  "https://portalworldcruises.com/msc-divina-reveillon-em-alto-mar-2026-2027-santos/",
+        "fonte":  "Portal World Cruises",
+        "publicado":  "2026-12-29T22:56:15",
+        "visto":  "2026-12-30T08:04:01",
+        "categoria":  "Cruzeiros",
+        "icone":  "🚢",
+        "preco":  null,
+        "foco":  false,
+        "alvo":  false,
+        "ano2028":  false,
+        "resumo":  "O MSC Divina partiu de Santos nesta terça-feira (29/12) para a quarta edição do Réveillon em Alto-Mar, cruzeiro temático promovido pela PromoAção para a virada de 2026 para 2027. Com cerca de 3,5 mil passageiros a bordo, a embarcação rea..."
+    },
+    {
+        "titulo":  "Costa Cruzeiro lança temporada 2027/2028 com o Costa Diadema e Costa Favolosa",
+        "link":  "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVDExRTdtbmViMjJJUUtBUHdQTmFnWnFNblhTc0swVUFxZjNid3kyeC1uS3FYQlQ1WU1RcnBhdnZnVklEc2lOSnBNaTFXNGVSczYwQnVGZjF0SWxGUU1NZEVQTWxmUXNzSEZDNDlNWGdkazNUbjR5cEpDWFV3SHViSGdoUUFrNzJTQlY3RjYtZmxBM29TUzc2bjFadDVTbEF6QXkyNUJCX3I5Z3VFTXR6bWU4UkxKanotN0UxYTR3?oc=5",
+        "fonte":  "Turismo em foco",
+        "publicado":  "2026-12-17T10:18:40",
+        "visto":  "2026-12-30T08:04:01",
+        "categoria":  "Cruzeiros",
+        "icone":  "🚢",
+        "preco":  null,
+        "foco":  false,
+        "alvo":  false,
+        "ano2028":  true,
+        "resumo":  ""
     }
 ]
